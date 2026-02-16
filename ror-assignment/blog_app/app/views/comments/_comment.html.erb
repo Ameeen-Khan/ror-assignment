@@ -1,0 +1,5 @@
+<p id="<%= dom_id comment %>">
+  <strong>Comment:</strong>
+  <%= comment.body %>
+  <small>(Added <%= time_ago_in_words(comment.created_at) %> ago)</small>
+</p>

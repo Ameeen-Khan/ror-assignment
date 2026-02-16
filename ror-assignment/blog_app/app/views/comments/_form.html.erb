@@ -1,0 +1,13 @@
+<%= form_with(model: [@blog, @comment]) do |form| %>
+
+  <div>
+    <%= form.label :body %><br>
+    <%= form.text_area :body %>
+  </div>
+
+
+  <div>
+    <%= form.submit %>
+  </div>
+
+<% end %>

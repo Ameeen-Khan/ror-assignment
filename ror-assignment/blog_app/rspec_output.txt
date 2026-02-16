@@ -1,0 +1,6 @@
+DEPRECATION WARNING: Rswag::Ui: WARNING: The method will be renamed to "openapi_endpoint" in v3.0 (called from block in <main> at /home/ameen-khan/ror-assignment/blog_app/config/initializers/rswag_ui.rb:11)
+..........
+
+Finished in 0.44344 seconds (files took 0.87113 seconds to load)
+10 examples, 0 failures
+

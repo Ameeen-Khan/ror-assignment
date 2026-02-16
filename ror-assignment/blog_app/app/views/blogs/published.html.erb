@@ -1,0 +1,7 @@
+<h2>Published Blogs</h2>
+
+<% @blogs.each do |blog| %>
+  <p>
+    <%= link_to blog.title, blog_path(blog) %>
+  </p>
+<% end %>

@@ -1,0 +1,186 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/blogs":
+    get:
+      summary: List blogs
+      tags:
+      - Blogs
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/blog"
+    post:
+      summary: Create a blog
+      tags:
+      - Blogs
+      parameters: []
+      responses:
+        '201':
+          description: blog created
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                body:
+                  type: string
+                published:
+                  type: boolean
+              required:
+              - title
+              - body
+  "/blogs/published":
+    get:
+      summary: List published blogs
+      tags:
+      - Blogs
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/blog"
+  "/blogs/unpublished":
+    get:
+      summary: List unpublished blogs
+      tags:
+      - Blogs
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/blog"
+  "/blogs/{id}":
+    get:
+      summary: Get a blog
+      tags:
+      - Blogs
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/blog"
+        '404':
+          description: blog not found
+    patch:
+      summary: Update a blog
+      tags:
+      - Blogs
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: blog updated
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                body:
+                  type: string
+                published:
+                  type: boolean
+    delete:
+      summary: Delete a blog
+      tags:
+      - Blogs
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: blog deleted
+  "/blogs/{id}/publish":
+    patch:
+      summary: Publish a blog
+      tags:
+      - Blogs
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: blog published
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/blog"
+        '422':
+          description: already published
+components:
+  schemas:
+    blog:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        body:
+          type: string
+        published:
+          type: boolean
+        comments:
+          type: array
+          items:
+            "$ref": "#/components/schemas/comment"
+      required:
+      - id
+      - title
+      - body
+      - published
+    comment:
+      type: object
+      properties:
+        id:
+          type: integer
+        body:
+          type: string
+        blog_id:
+          type: integer
+      required:
+      - id
+      - body
+      - blog_id
+servers:
+- url: http://localhost:3000

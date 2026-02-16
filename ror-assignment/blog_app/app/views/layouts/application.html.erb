@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BlogApp</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+</head>
+
+<body>
+
+  <nav>
+    <%= link_to "Blogs", blogs_path %> |
+    <%= link_to "Published", published_blogs_path %> |
+    <%= link_to "Unpublished", unpublished_blogs_path %>
+  </nav>
+
+  <hr>
+
+  <%= yield %>
+
+</body>
+</html>
