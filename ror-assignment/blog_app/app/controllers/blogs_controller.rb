@@ -2,12 +2,12 @@ require 'benchmark'
 
 class BlogsController < ApplicationController
   before_action :authenticate_user!, except: %i[ index show published unpublished ]
-  before_action :set_blog, only: %i[ show edit update destroy ]
+  load_and_authorize_resource
 
   # GET /blogs or /blogs.json
   def index
     time = Benchmark.measure do
-      @blogs = Blog.published.includes(:comments).to_a
+      @blogs = @blogs.includes(:comments).to_a
     end
 
     Rails.logger.info "Benchmark Time: #{time.real}"
@@ -30,7 +30,7 @@ class BlogsController < ApplicationController
 
   def published
     time = Benchmark.measure do
-      @blogs = Blog.published.includes(:comments).to_a
+      @blogs = @blogs.published.includes(:comments).to_a
     end
 
     Rails.logger.info "Benchmark Time (Published): #{time.real}"
@@ -39,7 +39,7 @@ class BlogsController < ApplicationController
 
   def unpublished
     time = Benchmark.measure do
-      @blogs = Blog.where(published: false).includes(:comments).to_a
+      @blogs = @blogs.where(published: false).includes(:comments).to_a
     end
 
     Rails.logger.info "Benchmark Time (Unpublished): #{time.real}"
@@ -76,8 +76,6 @@ class BlogsController < ApplicationController
   end
 
   def publish
-    @blog = Blog.find(params[:id])
-
     respond_to do |format|
       if PublishBlogService.new(@blog).call
         format.html { redirect_to @blog, notice: "Published" }
@@ -101,10 +99,6 @@ class BlogsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_blog
-      @blog = Blog.find(params[:id])
-    end
 
     # Only allow a list of trusted parameters through.
     def blog_params

@@ -1,19 +1,16 @@
 class CommentsController < ApplicationController
   before_action :authenticate_user!, except: [:show]
-  before_action :set_comment, only: [:show]
+  load_and_authorize_resource :blog
+  load_and_authorize_resource :comment, through: :blog
 
   def show
   end
 
   def new
-    @blog = Blog.find(params[:blog_id])
-    @comment = @blog.comments.new
   end
 
   def create
-    @blog = Blog.find(params[:blog_id])
-    @comment = current_user.comments.new(comment_params)
-    @comment.blog = @blog
+    @comment.user = current_user
 
     if @comment.save
       redirect_to blog_path(@blog)
@@ -23,10 +20,6 @@ class CommentsController < ApplicationController
   end
 
   private
-
-  def set_comment
-    @comment = Comment.find(params[:id])
-  end
 
   def comment_params
     params.require(:comment).permit(:body)
